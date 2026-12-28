@@ -166,12 +166,12 @@ node scripts/read-chats.js copy.db > chats.jsonl
 
 ## Deploy
 
-The site runs at https://judge-you.de on the Hetzner server, next to
-AV_Stuttgart, whose Caddy terminates HTTPS and proxies to the `judgeyou`
-container over the shared Docker network. Pushing to `main` runs the tests and
-then, over SSH, rebuilds the container in `/opt/judgeyou` (secrets
-`DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`). The key lives only in
-`/opt/judgeyou/.env` on the server.
+The site runs at https://judge-you.de on the Hetzner server all my websites
+share. The server's Caddy, kept in my private devops repository, terminates
+HTTPS and proxies to the `judgeyou` container over the Docker network `edge`.
+Pushing to `main` runs the tests and then, over SSH, rebuilds the container in
+`/opt/judgeyou` (secrets `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`). The
+key lives only in `/opt/judgeyou/.env` on the server.
 
 The multi-stage Docker build runs `npm ci` and `npm run build`; the runtime
 serves `/app/dist` without build dependencies. Compose mounts the durable
